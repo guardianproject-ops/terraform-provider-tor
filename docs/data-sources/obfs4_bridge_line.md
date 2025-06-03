@@ -13,9 +13,6 @@ Generates a complete Tor bridge line using obfs4 state and network details
 ## Example Usage
 
 ```terraform
-# Copyright (c) Abel Luck <abel@guardianproject.info>
-# SPDX-License-Identifier: GPL-3.0-or-later
-
 terraform {
   required_providers {
     tor = {

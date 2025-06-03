@@ -12,9 +12,7 @@ terraform {
 provider "tor" {}
 
 # Example: Generate RSA identity key for Tor relay
-resource "tor_relay_identity_rsa" "example" {
-  key_size = 2048 # Default RSA key size for Tor relays
-}
+resource "tor_relay_identity_rsa" "example" {}
 
 output "private_key_pem" {
   description = "RSA private key in PEM format"

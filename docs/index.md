@@ -13,9 +13,6 @@ The Tor provider generates cryptographic identity materials for obfs4 Tor bridge
 ## Example Usage
 
 ```terraform
-# Copyright (c) Abel Luck <abel@guardianproject.info>
-# SPDX-License-Identifier: GPL-3.0-or-later
-
 terraform {
   required_providers {
     tor = {

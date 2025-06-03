@@ -13,9 +13,6 @@ Generates Ed25519 private key for Tor relay identity as required by the Tor spec
 ## Example Usage
 
 ```terraform
-# Copyright (c) Abel Luck <abel@guardianproject.info>
-# SPDX-License-Identifier: GPL-3.0-or-later
-
 terraform {
   required_providers {
     tor = {

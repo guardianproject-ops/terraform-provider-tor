@@ -9,9 +9,7 @@ terraform {
 provider "tor" {}
 
 # Example: Generate obfs4 state using existing identity keys
-resource "tor_relay_identity_rsa" "bridge" {
-  key_size = 2048
-}
+resource "tor_relay_identity_rsa" "bridge" {}
 
 resource "tor_relay_identity_ed25519" "bridge" {}
 
