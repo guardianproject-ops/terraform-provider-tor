@@ -38,10 +38,10 @@ e2e:
 	cd e2e-test && \
 	rm -rf .terraform/ .terraform.lock.hcl terraform.tfstate* && \
 	./setup-dev.sh && \
-	TF_CLI_CONFIG_FILE=.terraformrc terraform plan && \
-	TF_CLI_CONFIG_FILE=.terraformrc terraform apply -auto-approve && \
+	TF_CLI_CONFIG_FILE=.terraformrc tofu plan && \
+	TF_CLI_CONFIG_FILE=.terraformrc tofu apply -auto-approve && \
 	echo "✓ E2E test passed! Cleaning up..." && \
-	TF_CLI_CONFIG_FILE=.terraformrc terraform destroy -auto-approve && \
+	TF_CLI_CONFIG_FILE=.terraformrc tofu destroy -auto-approve && \
 	echo "✓ E2E test completed successfully"
 
 ci:
