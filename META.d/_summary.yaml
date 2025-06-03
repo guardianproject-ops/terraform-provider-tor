@@ -1,0 +1,13 @@
+# Copyright (c) HashiCorp, Inc.
+
+---
+schema: 1.1
+
+partition: tf-ecosystem
+
+summary:
+  owner: abel@guardianproject.info
+  description: |
+    Terraform/OpenTofu provider for managing Tor bridge infrastructure.
+    Generates RSA and Ed25519 relay identity keys and obfs4 state for stateless bridge deployments.
+  visibility: public
