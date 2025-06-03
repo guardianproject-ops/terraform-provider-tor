@@ -32,4 +32,14 @@ e2e:
 	TF_CLI_CONFIG_FILE=.terraformrc terraform destroy -auto-approve && \
 	echo "✓ E2E test completed successfully"
 
-.PHONY: fmt lint test testacc build install generate e2e
+ci:
+	@echo "1/4 Running linter..."
+	$(MAKE) lint
+	@echo "2/4 Building provider..."
+	$(MAKE) build
+	@echo "3/4 Running acceptance tests..."
+	$(MAKE) testacc
+	@echo "4/4 Running end-to-end tests..."
+	$(MAKE) e2e
+
+.PHONY: fmt lint test testacc build install generate e2e ci
