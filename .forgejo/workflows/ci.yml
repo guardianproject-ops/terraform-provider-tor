@@ -4,7 +4,7 @@ on:
     branches:
       - main
 jobs:
-  lint:
+  ci:
     runs-on: docker
     container:
       image: ghcr.io/catthehacker/ubuntu:runner-latest
