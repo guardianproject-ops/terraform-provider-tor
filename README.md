@@ -135,6 +135,6 @@ This project is licensed under the GNU General Public License v3.0 or later - se
 [repo]: https://guardianproject.dev/ops/terraform-provider-tor
 [ci]: https://guardianproject.dev/ops/terraform-provider-tor/actions
 [ci]: https://guardianproject.dev/ops/terraform-provider-tor/actions
-[ci-badge]:  https://guardianproject.dev/ops/terraform-provider-tor/badges/workflows/ci/badge.svg
+[ci-badge]:  https://guardianproject.dev/ops/terraform-provider-tor/badges/workflows/ci.yml/badge.svg
 [issues]: https://guardianproject.dev/ops/terraform-provider-tor/issues
 [sec]: 
