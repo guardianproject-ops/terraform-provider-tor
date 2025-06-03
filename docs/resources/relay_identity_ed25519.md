@@ -37,10 +37,6 @@ output "public_key_pem" {
   value       = tor_relay_identity_ed25519.example.public_key_pem
 }
 
-output "public_key_fingerprint_sha1" {
-  description = "SHA1 fingerprint of the Ed25519 public key"
-  value       = tor_relay_identity_ed25519.example.public_key_fingerprint_sha1
-}
 
 output "public_key_fingerprint_sha256" {
   description = "SHA256 fingerprint of the Ed25519 public key"

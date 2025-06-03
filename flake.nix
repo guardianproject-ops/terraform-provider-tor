@@ -47,6 +47,8 @@
               pkgs.go
               pkgs.golangci-lint
               pkgs.obfs4
+              pkgs.gnumake
+              pkgs.opentofu
             ];
             buildInputs = libraries;
             inputsFrom = libraries;

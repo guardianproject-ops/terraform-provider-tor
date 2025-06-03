@@ -39,3 +39,5 @@ CLAUDE.md
 extra
 .direnv
 .claude
+e2e-test/*tfstate*
+e2e-test/.terraformrc
