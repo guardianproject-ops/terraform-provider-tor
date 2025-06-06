@@ -38,6 +38,22 @@ terraform {
 
 provider "tor" {}
 
+# Generate family (tor 0.4.9.2-alpha or later)
+resource "tor_family_identity" "example" {
+  family_name = "MyFamily"
+}
+
+output "family_id" {
+  description = "Family ID for the bridge"
+  value       = tor_family_identity.this.id
+}
+
+resource "local_sensitive_file" "family_key" {
+  content_base64 = tor_family_identity.this.secret_key
+  filename       = "./data/keys/MyKey.secret_family_key"
+  file_permission = "0600"
+}
+
 # Generate relay identity keys
 resource "tor_relay_identity_rsa" "bridge" {}
 
