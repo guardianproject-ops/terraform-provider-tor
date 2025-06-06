@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
 # Wrapper script to run terraform with local config
-
-export TF_CLI_CONFIG_FILE=.terraformrc
+export TF_CLI_CONFIG_FILE=terraformrc
 exec tofu "$@"

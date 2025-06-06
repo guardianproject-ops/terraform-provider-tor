@@ -57,6 +57,7 @@
           default = pkgs.mkShell {
             packages = [
               pkgs.go
+              pkgs.gopls
               pkgs.golangci-lint
               pkgs.obfs4
               pkgs.gnumake

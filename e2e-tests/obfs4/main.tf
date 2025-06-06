@@ -1,7 +1,7 @@
 terraform {
   required_providers {
     tor = {
-      source = "guardianproject/tor"
+      source  = "guardianproject/tor"
       version = "99.0.0"
     }
   }
@@ -14,6 +14,11 @@ resource "tor_relay_identity_rsa" "bridge" {}
 
 # Generate Ed25519 identity key for the bridge
 resource "tor_relay_identity_ed25519" "bridge" {}
+
+# Generate family identity for the bridge
+resource "tor_family_identity" "bridge" {
+  family_name = "MyBridgeFamily"
+}
 
 # Generate obfs4 state using the identity keys
 resource "tor_obfs4_state" "bridge" {
@@ -59,4 +64,9 @@ output "obfs4_iat_mode" {
 output "bridge_line" {
   description = "Complete bridge line for clients"
   value       = data.tor_obfs4_bridge_line.bridge.bridge_line
+}
+
+output "family_id" {
+  description = "Family ID for the bridge"
+  value       = tor_family_identity.bridge.id
 }
