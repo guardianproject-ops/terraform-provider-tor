@@ -34,6 +34,8 @@ type TorRelayIdentityEd25519ResourceModel struct {
 	Algorithm                  types.String `tfsdk:"algorithm"`
 	PrivateKeyPem              types.String `tfsdk:"private_key_pem"`
 	PublicKeyPem               types.String `tfsdk:"public_key_pem"`
+	PrivateKeyTor              types.String `tfsdk:"private_key_tor"`
+	PublicKeyTor               types.String `tfsdk:"public_key_tor"`
 	PublicKeyFingerprintSha256 types.String `tfsdk:"public_key_fingerprint_sha256"`
 }
 
@@ -71,6 +73,21 @@ func (r *TorRelayIdentityEd25519Resource) Schema(ctx context.Context, req resour
 			"public_key_pem": schema.StringAttribute{
 				Computed:            true,
 				MarkdownDescription: "Public key data in PEM (RFC 1421) format",
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.UseStateForUnknown(),
+				},
+			},
+			"private_key_tor": schema.StringAttribute{
+				Computed:            true,
+				Sensitive:           true,
+				MarkdownDescription: "Private key data in Tor's binary format, base64 encoded",
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.UseStateForUnknown(),
+				},
+			},
+			"public_key_tor": schema.StringAttribute{
+				Computed:            true,
+				MarkdownDescription: "Public key data in Tor's binary format, base64 encoded",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
@@ -125,6 +142,13 @@ func (r *TorRelayIdentityEd25519Resource) Create(ctx context.Context, req resour
 		return
 	}
 	data.PublicKeyPem = types.StringValue(publicKeyPem)
+
+	// Encode keys in Tor format
+	privateKeyTor := r.encodeTorPrivateKey(privateKey)
+	data.PrivateKeyTor = types.StringValue(privateKeyTor)
+
+	publicKeyTor := r.encodeTorPublicKey(publicKey)
+	data.PublicKeyTor = types.StringValue(publicKeyTor)
 
 	// Generate Tor Ed25519 fingerprint (base64 encoded public key bytes without padding)
 	ed25519Fingerprint := r.generateEd25519Fingerprint(publicKey)
@@ -185,4 +209,34 @@ func (r *TorRelayIdentityEd25519Resource) encodePublicKeyPEM(publicKey ed25519.P
 func (r *TorRelayIdentityEd25519Resource) generateEd25519Fingerprint(publicKey ed25519.PublicKey) string {
 	fingerprint := base64.StdEncoding.EncodeToString(publicKey)
 	return strings.TrimRight(fingerprint, "=")
+}
+
+func (r *TorRelayIdentityEd25519Resource) encodeTorPrivateKey(privateKey ed25519.PrivateKey) string {
+	// Tor Ed25519 private key format:
+	// "== ed25519v1-secret: type0 ==" + null bytes + 64 bytes key data
+	header := "== ed25519v1-secret: type0 =="
+	
+	// Create 96-byte buffer: 32 bytes header + null padding + 64 bytes key
+	torKey := make([]byte, 96)
+	copy(torKey, header)
+	
+	// Copy the private key (64 bytes) starting at offset 32
+	copy(torKey[32:], privateKey)
+	
+	return base64.StdEncoding.EncodeToString(torKey)
+}
+
+func (r *TorRelayIdentityEd25519Resource) encodeTorPublicKey(publicKey ed25519.PublicKey) string {
+	// Tor Ed25519 public key format:
+	// "== ed25519v1-public: type0 ==" + null bytes + 32 bytes key data
+	header := "== ed25519v1-public: type0 =="
+	
+	// Create 64-byte buffer: 32 bytes header + null padding + 32 bytes key
+	torKey := make([]byte, 64)
+	copy(torKey, header)
+	
+	// Copy the public key (32 bytes) starting at offset 32
+	copy(torKey[32:], publicKey)
+	
+	return base64.StdEncoding.EncodeToString(torKey)
 }
