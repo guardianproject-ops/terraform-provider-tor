@@ -215,14 +215,14 @@ func (r *TorRelayIdentityEd25519Resource) encodeTorPrivateKey(privateKey ed25519
 	// Tor Ed25519 private key format:
 	// "== ed25519v1-secret: type0 ==" + null bytes + 64 bytes key data
 	header := "== ed25519v1-secret: type0 =="
-	
+
 	// Create 96-byte buffer: 32 bytes header + null padding + 64 bytes key
 	torKey := make([]byte, 96)
 	copy(torKey, header)
-	
+
 	// Copy the private key (64 bytes) starting at offset 32
 	copy(torKey[32:], privateKey)
-	
+
 	return base64.StdEncoding.EncodeToString(torKey)
 }
 
@@ -230,13 +230,13 @@ func (r *TorRelayIdentityEd25519Resource) encodeTorPublicKey(publicKey ed25519.P
 	// Tor Ed25519 public key format:
 	// "== ed25519v1-public: type0 ==" + null bytes + 32 bytes key data
 	header := "== ed25519v1-public: type0 =="
-	
+
 	// Create 64-byte buffer: 32 bytes header + null padding + 32 bytes key
 	torKey := make([]byte, 64)
 	copy(torKey, header)
-	
+
 	// Copy the public key (32 bytes) starting at offset 32
 	copy(torKey[32:], publicKey)
-	
+
 	return base64.StdEncoding.EncodeToString(torKey)
 }

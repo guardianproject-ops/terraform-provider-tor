@@ -38,15 +38,15 @@ func TestAccTorRelayIdentityEd25519Resource(t *testing.T) {
 func TestTorEd25519FingerprintGeneration(t *testing.T) {
 	testPubKeyBase64 := "PT0gZWQyNTUxOXYxLXB1YmxpYzogdHlwZTAgPT0AAAB6UEqfT3OvqdpNfw/rbOucsc5AXRUw4lcy/SaWxruoYA=="
 	expectedFingerprint := "elBKn09zr6naTX8P62zrnLHOQF0VMOJXMv0mlsa7qGA"
-	
+
 	pubKeyBytes, err := base64.StdEncoding.DecodeString(testPubKeyBase64)
 	if err != nil {
 		t.Fatalf("Failed to decode test public key: %v", err)
 	}
-	
+
 	actualFingerprint := base64.StdEncoding.EncodeToString(pubKeyBytes[32:])
 	actualFingerprint = regexp.MustCompile(`=*$`).ReplaceAllString(actualFingerprint, "")
-	
+
 	if actualFingerprint != expectedFingerprint {
 		t.Errorf("Expected fingerprint %s, got %s", expectedFingerprint, actualFingerprint)
 	}
@@ -72,16 +72,16 @@ func TestAccTorRelayIdentityEd25519TorFormat(t *testing.T) {
 
 func TestTorEd25519FormatEncoding(t *testing.T) {
 	testPubKeyBase64 := "PT0gZWQyNTUxOXYxLXB1YmxpYzogdHlwZTAgPT0AAAB6UEqfT3OvqdpNfw/rbOucsc5AXRUw4lcy/SaWxruoYA=="
-	
+
 	pubKeyBytes, err := base64.StdEncoding.DecodeString(testPubKeyBase64)
 	if err != nil {
 		t.Fatalf("Failed to decode test public key: %v", err)
 	}
-	
+
 	if len(pubKeyBytes) != 64 {
 		t.Errorf("Expected public key to be 64 bytes, got %d", len(pubKeyBytes))
 	}
-	
+
 	expectedHeader := "== ed25519v1-public: type0 =="
 	actualHeader := string(pubKeyBytes[:len(expectedHeader)])
 	if actualHeader != expectedHeader {

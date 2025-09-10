@@ -31,13 +31,13 @@ func NewTorRelayIdentityRsaResource() resource.Resource {
 type TorRelayIdentityRsaResource struct{}
 
 type TorRelayIdentityRsaResourceModel struct {
-	Id                              types.String `tfsdk:"id"`
-	Algorithm                       types.String `tfsdk:"algorithm"`
-	PrivateKeyPem                   types.String `tfsdk:"private_key_pem"`
-	PublicKeyPem                    types.String `tfsdk:"public_key_pem"`
-	PublicKeyFingerprintSha1        types.String `tfsdk:"public_key_fingerprint_sha1"`
-	PublicKeyFingerprintSha256      types.String `tfsdk:"public_key_fingerprint_sha256"`
-	PublicKeyFingerprintSha1Hashed  types.String `tfsdk:"public_key_fingerprint_sha1_hashed"`
+	Id                             types.String `tfsdk:"id"`
+	Algorithm                      types.String `tfsdk:"algorithm"`
+	PrivateKeyPem                  types.String `tfsdk:"private_key_pem"`
+	PublicKeyPem                   types.String `tfsdk:"public_key_pem"`
+	PublicKeyFingerprintSha1       types.String `tfsdk:"public_key_fingerprint_sha1"`
+	PublicKeyFingerprintSha256     types.String `tfsdk:"public_key_fingerprint_sha256"`
+	PublicKeyFingerprintSha1Hashed types.String `tfsdk:"public_key_fingerprint_sha1_hashed"`
 }
 
 func (r *TorRelayIdentityRsaResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
